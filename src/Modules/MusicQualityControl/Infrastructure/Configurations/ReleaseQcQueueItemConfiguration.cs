@@ -8,7 +8,7 @@ public class ReleaseQcQueueItemConfiguration : IEntityTypeConfiguration<ReleaseQ
 {
     public void Configure(EntityTypeBuilder<ReleaseQcQueueItem> builder)
     {
-        builder.ToTable("release_qc_queue_items");
+        builder.ToTable("ReleaseQcQueueItem");
 
         builder.HasKey(x => x.Id);
 

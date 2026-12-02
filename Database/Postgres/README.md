@@ -28,3 +28,9 @@ docker compose down -v && docker compose up -d
 ```
 
 Fejler en SQL-fil, stopper init (`ON_ERROR_STOP`). Fejlen står i loggen.
+
+## Overvejelser (ikke implementeret)
+
+- **Unik ISRC og EAN (MusicCatalog).** I praksis er ISRC unik pr. optagelse og EAN unik pr. udgivelse. Domænet håndhæver det ikke i dag, så det ville være en ny regel og ikke en spejling af eksisterende kode. Kandidat til en migration.
+- **Idempotent QC-modtagelse.** `SubmitReleaseToQcHandler` opretter altid en ny række. Outboxen leverer "mindst én gang", så en gensendt besked giver en dublet i QC-køen. Derfor er indexet på `ReleaseQcQueueItem.ReleaseId` ikke unikt. Løsningen hører til i handleren (idempotent consumer) og ikke i databasen alene.
+- **`Label.CountryId` er påkrævet.** Baseline har `NOT NULL`, men entiteten har stadig `Guid?`, så domænet tillader et label uden land. Entiteten bør rettes, så den stemmer overens.
