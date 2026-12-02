@@ -40,7 +40,6 @@ using PodcastCatalog.Infrastructure;
 using PodcastCatalog.Infrastructure.Repositories;
 using Serilog;
 using Serilog.Enrichers.Span;
-using Serilog.Sinks.PostgreSQL;
 using SharedKernel;
 using SharedKernel.Interfaces;
 using SharedKernel.Interfaces.Base;
@@ -76,20 +75,6 @@ namespace Gateway
                 .Enrich.WithSpan()
 
                 .WriteTo.Console()
-                .WriteTo.PostgreSQL(
-                    connectionString: builder.Configuration.GetConnectionString("LoggingDb"),
-                    tableName: "GatewayLogs",
-                    needAutoCreateTable: true,
-                    columnOptions: new Dictionary<string, ColumnWriterBase>
-                    {
-                        ["message"] = new RenderedMessageColumnWriter(),
-                        ["message_template"] = new MessageTemplateColumnWriter(),
-                        ["level"] = new LevelColumnWriter(),
-                        ["timestamp"] = new TimestampColumnWriter(),
-                        ["exception"] = new ExceptionColumnWriter(),
-                        ["log_event"] = new LogEventSerializedColumnWriter(),
-                        ["properties"] = new PropertiesColumnWriter()
-                    })
                 .CreateLogger();
 
 #pragma warning restore CA1305
