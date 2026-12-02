@@ -21,6 +21,14 @@ done
 # Roller er cluster-niveau og køres derfor mod postgres-databasen
 if [[ -f /db/baseline/00_Roles.sql ]]; then
   run_sql postgres /db/baseline/00_Roles.sql
+
+  # Login-rollernes password kommer fra miljøet, så det ikke ligger i repoet
+  echo ">> Sætter password for app_gateway og app_outbox_worker"
+  psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname postgres \
+    -v pw="$APP_DB_PASSWORD" <<'SQL'
+ALTER ROLE app_gateway PASSWORD :'pw';
+ALTER ROLE app_outbox_worker PASSWORD :'pw';
+SQL
 fi
 
 for dir in /db/baseline /db/seed; do

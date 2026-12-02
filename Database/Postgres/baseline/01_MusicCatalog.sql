@@ -186,4 +186,13 @@ CREATE UNIQUE INDEX "IX_VolumeTrack_ReleaseVolumeId_TrackNumber"
 CREATE UNIQUE INDEX "IX_VolumeTrack_ReleaseVolumeId_TrackId"
     ON "VolumeTrack" ("ReleaseVolumeId", "TrackId");
 
+-- Rettigheder (roller fra 00_Roles.sql), udledt af [Authorize]-attributterne i Gateway-controllerne
+GRANT SELECT ON ALL TABLES IN SCHEMA public
+    TO app_admin, app_content_creator, app_quality_controller;
+GRANT INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public
+    TO app_admin, app_content_creator;
+
+-- OutboxWorker læser ubehandlede beskeder og markerer dem som behandlet
+GRANT SELECT, UPDATE ON "OutboxMessage" TO app_background_worker;
+
 COMMIT;

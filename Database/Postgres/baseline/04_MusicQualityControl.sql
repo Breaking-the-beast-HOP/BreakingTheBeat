@@ -19,4 +19,11 @@ CREATE TABLE "ReleaseQcQueueItem" (
 -- Et unikt index ville få en gensendt besked til at fejle i det uendelige. Se README.
 CREATE INDEX "IX_ReleaseQcQueueItem_ReleaseId" ON "ReleaseQcQueueItem" ("ReleaseId");
 
+-- Rettigheder (roller fra 00_Roles.sql)
+-- Køen læses af Admin og Quality controller (QcReleaseController GET)
+GRANT SELECT ON "ReleaseQcQueueItem" TO app_admin, app_quality_controller;
+
+-- Outbox-kald med X-Worker-Key tilføjer (submit) og fjerner (withdraw) elementer
+GRANT SELECT, INSERT, DELETE ON "ReleaseQcQueueItem" TO app_background_worker;
+
 COMMIT;

@@ -89,4 +89,15 @@ CREATE INDEX "EmailIndex" ON "AspNetUsers" ("NormalizedEmail");
 
 CREATE UNIQUE INDEX "UserNameIndex" ON "AspNetUsers" ("NormalizedUserName");
 
+-- Rettigheder (roller fra 00_Roles.sql)
+
+-- Login sker uden token (app_anon): Identity slår brugeren og rollerne op og kan opdatere
+-- AspNetUsers (fx AccessFailedCount eller re-hash af password).
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO app_anon;
+GRANT UPDATE ON "AspNetUsers" TO app_anon;
+
+-- Brugeradministration (register, opdatér, nulstil password, slet) er kun for Admin
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO app_admin;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO app_admin;
+
 COMMIT;

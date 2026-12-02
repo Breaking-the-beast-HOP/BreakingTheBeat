@@ -117,4 +117,13 @@ CREATE UNIQUE INDEX "IX_Contribution_EpisodeId_ContributorId_ContributorRoleId"
 ALTER TABLE "Episode" ADD CONSTRAINT "CK_Episode_Status"
     CHECK ("Status" IN ('Draft', 'ReadyForQc'));
 
+-- Rettigheder (roller fra 00_Roles.sql)
+GRANT SELECT ON ALL TABLES IN SCHEMA public
+    TO app_admin, app_content_creator, app_quality_controller;
+GRANT INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public
+    TO app_admin, app_content_creator;
+
+-- Podcast/ContributorController tillader også "Quality controller" at oprette contributors
+GRANT INSERT ON "Contributor" TO app_quality_controller;
+
 COMMIT;

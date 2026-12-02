@@ -10,6 +10,7 @@ services:
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Kopiér .env.example til .env og sæt POSTGRES_PASSWORD}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Sæt APP_DB_PASSWORD i .env (password for app_gateway og app_outbox_worker)}
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
