@@ -71,12 +71,6 @@ jobs:
           with: 
             name: TestResults
             path: ./tests/BreakingTheBeat.Tests/TestResults/TestResults.trx
-
-        - name: Upload test results
-          uses: actions/upload-artifact@v4
-          with: 
-            name: TestResults
-            path: ./tests/BreakingTheBeat.Tests/TestResults/TestResults.trx
     
     security-scans:
       name: Secret Scanning (Gitleaks)
