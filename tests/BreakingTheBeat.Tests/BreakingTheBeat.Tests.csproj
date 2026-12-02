@@ -21,9 +21,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\UserManagement\UserManagement.csproj" />
-    <ProjectReference Include="..\BreakingTheBeat\Gateway.csproj" />
-    <ProjectReference Include="..\MusicCatalog\MusicCatalogContext.csproj" />
+    <ProjectReference Include="..\..\src\Modules\UserManagement\UserManagement.csproj" />
+    <ProjectReference Include="..\..\apps\Gateway\Gateway.csproj" />
+    <ProjectReference Include="..\..\src\Modules\MusicCatalog\MusicCatalogContext.csproj" />
   </ItemGroup>
 
 </Project>

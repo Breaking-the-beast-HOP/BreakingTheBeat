@@ -14,7 +14,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\BreakingTheBeat\Gateway.csproj" />
-    <ProjectReference Include="..\MusicCatalog\MusicCatalogContext.csproj" />
+    <ProjectReference Include="..\Gateway\Gateway.csproj" />
+    <ProjectReference Include="..\..\src\Modules\MusicCatalog\MusicCatalogContext.csproj" />
   </ItemGroup>
 </Project>

@@ -15,19 +15,18 @@ FROM mcr.microsoft.com/dotnet/sdk:9.0-bookworm-slim AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
 
-COPY ["BreakingTheBeat/Gateway.csproj", "BreakingTheBeat/"]
-COPY ["PodcastCatalog/PodcastCatalog.csproj", "BreakingTheBeat/PodcastCatalog/"]
-COPY ["MusicCatalog/MusicCatalogContext.csproj", "BreakingTheBeat/MusicCatalog/"]
-COPY ["MusicQualityControl/MusicQualityControl.csproj", "BreakingTheBeat/MusicQualityControl/"]
-COPY ["SharedKernel/SharedKernel.csproj", "BreakingTheBeat/SharedKernel/"]
-COPY ["UserManagement/UserManagement.csproj", "BreakingTheBeat/UserManagement/"]
-COPY ["OutboxWorker/OutboxWorker.csproj", "BreakingTheBeat/OutboxWorker/"]
+COPY ["apps/Gateway/Gateway.csproj", "apps/Gateway/"]
+COPY ["src/Modules/PodcastCatalog/PodcastCatalog.csproj", "src/Modules/PodcastCatalog/"]
+COPY ["src/Modules/MusicCatalog/MusicCatalogContext.csproj", "src/Modules/MusicCatalog/"]
+COPY ["src/Modules/MusicQualityControl/MusicQualityControl.csproj", "src/Modules/MusicQualityControl/"]
+COPY ["src/Modules/UserManagement/UserManagement.csproj", "src/Modules/UserManagement/"]
+COPY ["src/SharedKernel/SharedKernel.csproj", "src/SharedKernel/"]
 
-RUN dotnet restore "./BreakingTheBeat/Gateway.csproj"
+RUN dotnet restore "./apps/Gateway/Gateway.csproj"
 
 COPY . .
 
-WORKDIR "/src/BreakingTheBeat"
+WORKDIR "/src/apps/Gateway"
 
 RUN dotnet build "./Gateway.csproj" \
     -c $BUILD_CONFIGURATION \
