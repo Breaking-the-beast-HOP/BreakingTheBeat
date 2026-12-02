@@ -16,7 +16,7 @@ jobs:
             - name: Setup .NET Core
               uses: actions/setup-dotnet@v5
               with:
-                dotnet-version: 9.0.312
+                dotnet-version: 10.0.x
 
             - name: Setup NuGet
               uses: NuGet/setup-nuget@v3
@@ -55,7 +55,7 @@ jobs:
         - name: Set up .NET
           uses: actions/setup-dotnet@v4
           with:
-            dotnet-version: 9.0.312
+            dotnet-version: 10.0.x
         
         - name: Restore dependencies
           run: dotnet restore BreakingTheBeat.sln --verbosity detailed
@@ -64,19 +64,13 @@ jobs:
           run: dotnet build BreakingTheBeat.sln --configuration Release --verbosity detailed
 
         - name: Run unit tests with report
-          run: dotnet test ./BreakingTheBeat.Tests/BreakingTheBeat.Tests.csproj --configuration Release --no-build --logger "trx;LogFileName=TestResults.trx"
+          run: dotnet test ./tests/BreakingTheBeat.Tests/BreakingTheBeat.Tests.csproj --configuration Release --no-build --logger "trx;LogFileName=TestResults.trx"
         
         - name: Upload test results
           uses: actions/upload-artifact@v4
           with: 
             name: TestResults
-            path: ./BreakingTheBeat.tests/TestResults/TestResults.trx
-
-        - name: Upload test results
-          uses: actions/upload-artifact@v4
-          with: 
-            name: TestResults
-            path: ./BreakingTheBeat.tests/TestResults/TestResults.trx
+            path: ./tests/BreakingTheBeat.Tests/TestResults/TestResults.trx
     
     security-scans:
       name: Secret Scanning (Gitleaks)
@@ -89,7 +83,7 @@ jobs:
         - name: Setup .NET
           uses: actions/setup-dotnet@v5
           with:
-            dotnet-version: 9.0.312
+            dotnet-version: 10.0.x
         
         - name: Setup NuGet
           uses: NuGet/setup-nuget@v1
@@ -126,7 +120,7 @@ jobs:
           uses: actions/checkout@v4
 
         - name: Build gateway-image (no push)
-          run: docker build -t gateway-test -f ./BreakingTheBeat/Dockerfile .
+          run: docker build -t gateway-test -f ./apps/Gateway/Dockerfile .
 
         - name: Scan gateway-image with Trivy
           uses: aquasecurity/trivy-action@v0.36.0
@@ -138,7 +132,7 @@ jobs:
             ignore-unfixed: true
 
         - name: Build frontend-image (no push)
-          run: docker build -t frontend-test -f ./Frontend/Dockerfile ./Frontend
+          run: docker build -t frontend-test -f ./apps/Frontend/Dockerfile ./apps/Frontend
 
         - name: Scan frontend-image with Trivy
           uses: aquasecurity/trivy-action@v0.36.0
@@ -150,7 +144,7 @@ jobs:
             ignore-unfixed: true
 
         - name: Build Monitoring-image (no-push)
-          run: docker build -t monitoring-test -f ./Monitoring/Dockerfile ./Monitoring
+          run: docker build -t monitoring-test -f ./apps/Monitoring/Dockerfile ./apps/Monitoring
 
         - name: Scan monitoring-image with Trivy
           uses: aquasecurity/trivy-action@v0.36.0
@@ -184,7 +178,7 @@ jobs:
           uses: docker/build-push-action@v7
           with:
             context: .
-            file: ./BreakingTheBeat/Dockerfile
+            file: ./apps/Gateway/Dockerfile
             push: true
             tags: ghcr.io/breaking-the-beast-hop/breakingthebeat-gateway:latest
           env:
@@ -193,16 +187,16 @@ jobs:
         - name: Build and push Frontend Docker image
           uses: docker/build-push-action@v7
           with:
-            context: ./Frontend
-            file: ./Frontend/Dockerfile
+            context: ./apps/Frontend
+            file: ./apps/Frontend/Dockerfile
             push: true
             tags: ghcr.io/breaking-the-beast-hop/breakingthebeat-frontend:latest
 
         - name: Build and push Monitoring Docker image
           uses: docker/build-push-action@v7
           with:
-            context: ./Monitoring
-            file: ./Monitoring/Dockerfile
+            context: ./apps/Monitoring
+            file: ./apps/Monitoring/Dockerfile
             push: true
             tags: ghcr.io/breaking-the-beast-hop/breakingthebeat-monitoring:latest
 
