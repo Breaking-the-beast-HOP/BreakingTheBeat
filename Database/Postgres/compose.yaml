@@ -1,0 +1,27 @@
+# Lokal Postgres med alle Breaking the Beat-databaser.
+# Init-scriptet kører kun mod en tom volume. Genskab fra bunden med:
+#   docker compose down -v && docker compose up -d
+
+name: breakingthebeat-db
+
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Kopiér .env.example til .env og sæt POSTGRES_PASSWORD}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d:ro
+      - ./baseline:/db/baseline:ro
+      - ./seed:/db/seed:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

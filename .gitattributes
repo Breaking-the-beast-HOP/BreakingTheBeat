@@ -3,6 +3,9 @@
 ###############################################################################
 * text=auto
 
+# Shell-scripts køres i Linux-containere og skal altid have LF
+*.sh text eol=lf
+
 ###############################################################################
 # Set default behavior for command prompt diff.
 #
