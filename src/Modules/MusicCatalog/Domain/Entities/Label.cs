@@ -16,7 +16,7 @@ namespace MusicCatalogContext.Domain.Entities
         public string? YouTubeUrl { get; private set; }
         public string? FacebookUrl { get; private set; }
 
-        public Guid? CountryId { get; private set; }
+        public Guid CountryId { get; private set; }
         public Country Country { get; private set; }
 
         public Guid? PrimaryLanguageId { get; private set; }
@@ -54,8 +54,8 @@ namespace MusicCatalogContext.Domain.Entities
             if (string.IsNullOrWhiteSpace(labelCode))
                 throw new ArgumentException("LabelCode is required.");
 
-            if (countryId.HasValue && countryId.Value == Guid.Empty)
-                throw new ArgumentException("CountryId is invalid.");
+            if (countryId is null || countryId.Value == Guid.Empty)
+                throw new ArgumentException("CountryId is required.");
 
             if (primaryLanguageId.HasValue && primaryLanguageId.Value == Guid.Empty)
                 throw new ArgumentException("PrimaryLanguageId is invalid.");
@@ -70,7 +70,7 @@ namespace MusicCatalogContext.Domain.Entities
                 TikTokUrl = string.IsNullOrWhiteSpace(tikTokUrl) ? null : tikTokUrl.Trim(),
                 YouTubeUrl = string.IsNullOrWhiteSpace(youTubeUrl) ? null : youTubeUrl.Trim(),
                 FacebookUrl = string.IsNullOrWhiteSpace(facebookUrl) ? null : facebookUrl.Trim(),
-                CountryId = countryId,
+                CountryId = countryId.Value,
                 PrimaryLanguageId = primaryLanguageId,
                 LogoUrl = string.IsNullOrWhiteSpace(logoUrl) ? null : logoUrl.Trim(),
                 ContactPerson = LabelContactPerson.Empty()
