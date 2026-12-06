@@ -1,11 +1,9 @@
 ﻿@page "/login"
 @page "/"
 @layout Layout.LoginLayout
-@rendermode InteractiveServer
 
 @using System.Net.Http.Json
 @using Frontend.Auth
-@using Microsoft.AspNetCore.WebUtilities
 
 @inject HttpClient Http
 @inject CustomAuthStateProvider AuthStateProvider
@@ -108,17 +106,9 @@
     private string? _error;
     private bool _isLoading;
     private bool _rememberMe;
-    private string? _returnUrl;
 
-    protected override void OnInitialized()
-    {
-        var uri = Navigation.ToAbsoluteUri(Navigation.Uri);
-
-        if (QueryHelpers.ParseQuery(uri.Query).TryGetValue("returnUrl", out var returnUrl))
-        {
-            _returnUrl = returnUrl;
-        }
-    }
+    [SupplyParameterFromQuery(Name = "returnUrl")]
+    private string? ReturnUrl { get; set; }
 
     private async Task Login()
     {
@@ -150,7 +140,7 @@
 
             AuthStateProvider.MarkUserAsAuthenticated(result.Token);
 
-            Navigation.NavigateTo(string.IsNullOrWhiteSpace(_returnUrl) ? "/DashBoard" : _returnUrl);
+            Navigation.NavigateTo(string.IsNullOrWhiteSpace(ReturnUrl) ? "/DashBoard" : ReturnUrl);
         }
         catch
         {

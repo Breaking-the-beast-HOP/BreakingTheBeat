@@ -17,10 +17,10 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Restore
-        run: dotnet restore BreakingTheBeat.slnx
+        run: dotnet restore apps/BreakingTheBeat.slnx
 
       - name: Build
-        run: dotnet build BreakingTheBeat.slnx --configuration Release --no-restore
+        run: dotnet build apps/BreakingTheBeat.slnx --configuration Release --no-restore
 
       - name: Test
-        run: dotnet test BreakingTheBeat.slnx --configuration Release --no-build
+        run: dotnet test apps/BreakingTheBeat.slnx --configuration Release --no-build

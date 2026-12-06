@@ -1,7 +1,6 @@
-using Frontend.Auth;
+using Frontend;
 using Frontend.Components;
-using Microsoft.AspNetCore.Components.Authorization;
-using MudBlazor.Services;
+using Frontend.Debug.Components;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,23 +15,8 @@ Console.WriteLine($"Frontend Base URL: {apiBaseUrl}");
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
-// MudBlazor
-builder.Services.AddMudServices();
-
-// Auth (Blazor UI)
-builder.Services.AddAuthorizationCore();
-builder.Services.AddCascadingAuthenticationState();
-
-// Custom auth provider
-builder.Services.AddScoped<CustomAuthStateProvider>();
-builder.Services.AddScoped<AuthenticationStateProvider>(provider =>
-    provider.GetRequiredService<CustomAuthStateProvider>());
-
-// HttpClient (API calls)
-builder.Services.AddScoped(_ => new HttpClient
-{
-    BaseAddress = new Uri(apiBaseUrl)
-});
+// Shared pages and components (MudBlazor, auth, HttpClient)
+builder.Services.AddFrontend(apiBaseUrl);
 
 try
 {
@@ -61,7 +45,8 @@ try
     // Static assets + Blazor app
     app.MapStaticAssets();
     app.MapRazorComponents<App>()
-        .AddInteractiveServerRenderMode();
+        .AddInteractiveServerRenderMode()
+        .AddAdditionalAssemblies(typeof(Routes).Assembly);
 
     Console.WriteLine("=== Starting Kestrel ===");
     app.Lifetime.ApplicationStarted.Register(() =>
