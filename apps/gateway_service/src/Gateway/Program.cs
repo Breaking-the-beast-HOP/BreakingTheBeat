@@ -26,10 +26,10 @@ using MusicCatalogContext.Features.Track.Create;
 using MusicCatalogContext.Infrastructure;
 using MusicCatalogContext.Infrastructure.Repositories;
 using MusicCatalogContext.Infrastructure.UnitOfWorks;
-using MusicQualityControl.Features;
-using MusicQualityControl.Features.GetQcQueue;
-using MusicQualityControl.Features.SubmitReleaseToQc;
-using MusicQualityControl.Infrastructure;
+// using MusicQualityControl.Features;
+// using MusicQualityControl.Features.GetQcQueue;
+// using MusicQualityControl.Features.SubmitReleaseToQc;
+// using MusicQualityControl.Infrastructure;
 using PodcastCatalog.Domain.Entities;
 using PodcastCatalog.Features.Podcasts.Interfaces;
 using PodcastCatalog.Features.Podcasts.PodcastCore.Create;
@@ -130,18 +130,18 @@ namespace Gateway
             });
 
             builder.Services.AddSingleton(Log.Logger);
-            builder.Services.AddDbContext<MusicQualityControlDbContext>((sp, options) =>
-            {
-                var interceptor = sp.GetRequiredService<PostgresRoleInterceptor>();
-
-                var connectionString =
-                    builder.Configuration.GetConnectionString("MusicQualityControlDb")
-                    ?? throw new InvalidOperationException(
-                        "Connection string 'MusicQualityControlDb' not found.");
-
-                options.UseNpgsql(connectionString);
-                options.AddInterceptors(interceptor);
-            });
+            // builder.Services.AddDbContext<MusicQualityControlDbContext>((sp, options) =>
+            // {
+            //     var interceptor = sp.GetRequiredService<PostgresRoleInterceptor>();
+            //
+            //     var connectionString =
+            //         builder.Configuration.GetConnectionString("MusicQualityControlDb")
+            //         ?? throw new InvalidOperationException(
+            //             "Connection string 'MusicQualityControlDb' not found.");
+            //
+            //     options.UseNpgsql(connectionString);
+            //     options.AddInterceptors(interceptor);
+            // });
 
             // 3. Identity
             builder.Services
@@ -187,7 +187,7 @@ namespace Gateway
 
 
             // MUSIC QC
-            builder.Services.AddScoped<IReleaseQcQueueItemRepository, ReleaseQcQueueItemRepository>();
+            // builder.Services.AddScoped<IReleaseQcQueueItemRepository, ReleaseQcQueueItemRepository>();
 
 
             // 5. Repositories (podcast)
@@ -227,8 +227,8 @@ namespace Gateway
                 cfg.RegisterServicesFromAssembly(typeof(GetUsersQuery).Assembly);
 
                 // Music QC
-                cfg.RegisterServicesFromAssembly(typeof(SubmitReleaseToQcCommand).Assembly);
-                cfg.RegisterServicesFromAssembly(typeof(GetQcQueueQuery).Assembly);
+                // cfg.RegisterServicesFromAssembly(typeof(SubmitReleaseToQcCommand).Assembly);
+                // cfg.RegisterServicesFromAssembly(typeof(GetQcQueueQuery).Assembly);
             });
 
             // Logging MediatR
@@ -260,8 +260,6 @@ namespace Gateway
             // Logging
             app.UseMiddleware<ExceptionHandlingMiddleware>();
             //app.UseMiddleware<RequestResponseLoggingMiddleware>();
-
-            app.UseHttpsRedirection();
 
             app.UseAuthentication();
             app.UseAuthorization();

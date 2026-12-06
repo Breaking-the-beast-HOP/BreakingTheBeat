@@ -8,7 +8,7 @@ Console.WriteLine("=== Application starting ===");
 
 // API base URL
 var apiBaseUrl = builder.Configuration["API_BASE_URL"]
-                 ?? "http://localhost:5187/";
+                 ?? "http://localhost:8080/";
 
 Console.WriteLine($"Frontend Base URL: {apiBaseUrl}");
 // Razor Components (Blazor Server)

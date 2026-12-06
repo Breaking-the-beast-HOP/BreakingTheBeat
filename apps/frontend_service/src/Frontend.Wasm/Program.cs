@@ -10,7 +10,7 @@ builder.RootComponents.Add<HeadOutlet>("head::after");
 
 // API base URL (from wwwroot/appsettings*.json)
 var apiBaseUrl = builder.Configuration["API_BASE_URL"]
-                 ?? "http://localhost:5187/";
+                 ?? "http://localhost:8080/";
 
 // Shared pages and components (MudBlazor, auth, HttpClient)
 builder.Services.AddFrontend(apiBaseUrl);

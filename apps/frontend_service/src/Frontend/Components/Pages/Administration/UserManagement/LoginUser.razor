@@ -80,9 +80,9 @@
             <MudButton Variant="Variant.Outlined"
                        Color="Color.Secondary"
                        Style="width: 360px;"
-                       OnClick="DevCustomerLogin"
+                       OnClick="DevContentCreatorLogin"
                        Disabled="_isLoading">
-                Snyde kunde-login
+                Snyde Content creator-login
             </MudButton>
 
             <MudLink Href="#" Typo="Typo.body2" Color="Color.Inherit">
@@ -152,24 +152,27 @@
         }
     }
 
+    // Dev shortcuts: the test users from Database/Postgres/seed/03_UserManagement.sql.
+    private const string DevPassword = "Test1234!";
+
     private async Task DevQCLogin()
     {
-        _model.Email = "QC@Test.com";
-        _model.Password = "Test123!";
+        _model.Email = "qc@btb.test";
+        _model.Password = DevPassword;
         await Login();
     }
 
     private async Task DevAdminLogin()
     {
-        _model.Email = "Admin@Test.com";
-        _model.Password = "Test123!";
+        _model.Email = "admin@btb.test";
+        _model.Password = DevPassword;
         await Login();
     }
 
-    private async Task DevCustomerLogin()
+    private async Task DevContentCreatorLogin()
     {
-        _model.Email = "Customer@test.com";
-        _model.Password = "Test123!";
+        _model.Email = "creator@btb.test";
+        _model.Password = DevPassword;
         await Login();
     }
 }
