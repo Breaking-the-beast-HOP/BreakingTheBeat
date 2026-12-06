@@ -12,7 +12,6 @@
   </Folder>
   <Folder Name="/apps/gateway_service/src/Modules/">
     <Project Path="apps/gateway_service/src/Modules/MusicCatalog/MusicCatalogContext.csproj" />
-    <Project Path="apps/gateway_service/src/Modules/MusicQualityControl/MusicQualityControl.csproj" />
     <Project Path="apps/gateway_service/src/Modules/PodcastCatalog/PodcastCatalog.csproj" />
     <Project Path="apps/gateway_service/src/Modules/UserManagement/UserManagement.csproj" />
   </Folder>
@@ -24,4 +23,10 @@
     <Project Path="apps/outbox_worker_service/src/OutboxWorker/OutboxWorker.csproj" />
   </Folder>
   <Folder Name="/apps/outbox_worker_service/tests/" />
+  <Folder Name="/apps/quality_service/" />
+  <Folder Name="/apps/quality_service/src/">
+    <Project Path="apps/quality_service/src/MusicQualityControl/MusicQualityControl.csproj" />
+    <Project Path="apps/quality_service/src/QualityService/QualityService.csproj" />
+  </Folder>
+  <Folder Name="/apps/quality_service/tests/" />
 </Solution>

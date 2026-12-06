@@ -1,5 +1,5 @@
 ﻿using MusicQualityControl.Domain.ReadModels;
-using SharedKernel.Interfaces.Base;
+using MusicQualityControl.Features.Interfaces;
 
 namespace MusicQualityControl.Features
 {
