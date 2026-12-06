@@ -3,6 +3,7 @@
   <Folder Name="/frontend_service/src/">
     <Project Path="frontend_service/src/Frontend/Frontend.csproj" />
     <Project Path="frontend_service/src/Frontend.Debug/Frontend.Debug.csproj" />
+    <Project Path="frontend_service/src/Frontend.Wasm/Frontend.Wasm.csproj" />
   </Folder>
   <Folder Name="/frontend_service/tests/" />
   <Folder Name="/gateway_service/" />

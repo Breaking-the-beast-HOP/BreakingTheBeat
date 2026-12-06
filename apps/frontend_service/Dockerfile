@@ -1,30 +1,26 @@
-FROM mcr.microsoft.com/dotnet/aspnet:10.0-noble AS base
-
-WORKDIR /app
-EXPOSE 8080
-ENV ASPNETCORE_URLS=http://+:8080
-
-RUN apt-get update && \
-    apt-get upgrade -y && \
-    rm -rf /var/lib/apt/lists/*
+# Build context: ./apps, e.g. from ./apps:
+#   docker build -f frontend_service/Dockerfile .
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0-noble AS build
 
+# global.json sits in /src, so it applies to every dotnet command below.
 WORKDIR /src
 
-COPY ["apps/frontend_service/src/Frontend/Frontend.csproj", "apps/frontend_service/src/Frontend/"]
-RUN dotnet restore "./apps/frontend_service/src/Frontend/Frontend.csproj"
+COPY ["global.json", "./"]
+COPY ["frontend_service/src/Frontend/Frontend.csproj", "frontend_service/src/Frontend/"]
+COPY ["frontend_service/src/Frontend.Wasm/Frontend.Wasm.csproj", "frontend_service/src/Frontend.Wasm/"]
+RUN dotnet restore "frontend_service/src/Frontend.Wasm/Frontend.Wasm.csproj"
 
-COPY . .
+COPY ["frontend_service/src/Frontend/", "frontend_service/src/Frontend/"]
+COPY ["frontend_service/src/Frontend.Wasm/", "frontend_service/src/Frontend.Wasm/"]
 
-WORKDIR "/src/apps/frontend_service/src/Frontend"
-RUN dotnet build "Frontend.csproj" -c Release -o /app/build
+RUN dotnet publish "frontend_service/src/Frontend.Wasm/Frontend.Wasm.csproj" -c Release -o /app/publish --no-restore
 
-FROM build AS publish
-RUN dotnet publish "Frontend.csproj" -c Release -o /app/publish /p:UseAppHost=false
+# The published app is static files only, so nginx serves it.
+FROM nginx:alpine AS final
 
-FROM base AS final
-WORKDIR /app
-COPY --from=publish /app/publish .
+COPY ["frontend_service/nginx.conf", "/etc/nginx/conf.d/default.conf"]
 
-ENTRYPOINT ["dotnet", "Frontend.dll"]
+COPY --from=build /app/publish/wwwroot /usr/share/nginx/html
+
+EXPOSE 8000

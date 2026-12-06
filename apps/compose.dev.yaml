@@ -1,0 +1,9 @@
+name: breakingthebeat
+
+services:
+  frontend-wasm:
+    build:
+      context: .
+      dockerfile: frontend_service/Dockerfile
+    ports:
+      - "8000:8000"
