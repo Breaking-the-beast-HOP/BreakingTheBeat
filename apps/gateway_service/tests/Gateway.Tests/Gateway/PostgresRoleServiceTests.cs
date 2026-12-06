@@ -3,7 +3,7 @@ using Gateway.Infrastructure.Auth;
 using Microsoft.AspNetCore.Http;
 using NSubstitute;
 
-namespace BreakingTheBeat.Tests.Gateway;
+namespace Gateway.Tests.Gateway;
 
 public class PostgresRoleServiceTests
 {

@@ -6,7 +6,7 @@ using UserManagement.Domain.Entities;
 using UserManagement.Features.User.Register;
 using UserManagement.Infrastructure.Persistence;
 
-namespace BreakingTheBeat.Tests.UserManagement;
+namespace Gateway.Tests.UserManagement;
 
 public class RegisterUserHandlerTests
 {

@@ -22,7 +22,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Modules\UserManagement\UserManagement.csproj" />
-    <ProjectReference Include="..\..\apps\Gateway\Gateway.csproj" />
+    <ProjectReference Include="..\..\src\Gateway\Gateway.csproj" />
     <ProjectReference Include="..\..\src\Modules\MusicCatalog\MusicCatalogContext.csproj" />
   </ItemGroup>
 

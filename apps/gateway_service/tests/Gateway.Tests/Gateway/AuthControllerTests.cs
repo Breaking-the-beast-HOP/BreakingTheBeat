@@ -5,7 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using NSubstitute;
 using UserManagement.Features.User.Login;
 
-namespace BreakingTheBeat.Tests.Gateway;
+namespace Gateway.Tests.Gateway;
 
 public class AuthControllerTests
 {

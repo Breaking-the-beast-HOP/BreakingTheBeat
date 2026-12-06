@@ -8,7 +8,7 @@ using NSubstitute;
 using SharedKernel.Interfaces;
 using ReleaseEntity = MusicCatalogContext.Domain.Entities.Release;
 
-namespace BreakingTheBeat.Tests.MusicCatalog;
+namespace Gateway.Tests.MusicCatalog;
 
 public class CreateReleaseHandlerTests
 {

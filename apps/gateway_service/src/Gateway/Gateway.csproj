@@ -37,14 +37,13 @@
     <PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
     <!-- Pin: transitive 10.0.3 har kendte high-sårbarheder (pipeline fejler ellers) -->
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.15" />
-    <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.15" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\Modules\MusicCatalog\MusicCatalogContext.csproj" />
-    <ProjectReference Include="..\..\src\Modules\MusicQualityControl\MusicQualityControl.csproj" />
-    <ProjectReference Include="..\..\src\Modules\PodcastCatalog\PodcastCatalog.csproj" />
-    <ProjectReference Include="..\..\src\Modules\UserManagement\UserManagement.csproj" />
+    <ProjectReference Include="..\Modules\MusicCatalog\MusicCatalogContext.csproj" />
+    <ProjectReference Include="..\Modules\MusicQualityControl\MusicQualityControl.csproj" />
+    <ProjectReference Include="..\Modules\PodcastCatalog\PodcastCatalog.csproj" />
+    <ProjectReference Include="..\Modules\UserManagement\UserManagement.csproj" />
   </ItemGroup>
 
 </Project>

@@ -7,7 +7,7 @@ using UserManagement.Domain.Entities;
 using UserManagement.Features.User.Login;
 using UserManagement.Infrastructure.Auth;
 
-namespace BreakingTheBeat.Tests.UserManagement;
+namespace Gateway.Tests.UserManagement;
 
 public class LoginUserHandlerTests
 {

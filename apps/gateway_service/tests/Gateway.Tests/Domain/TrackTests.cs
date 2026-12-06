@@ -1,6 +1,6 @@
 using MusicCatalogContext.Domain.Entities;
 
-namespace BreakingTheBeat.Tests.Domain;
+namespace Gateway.Tests.Domain;
 
 public class TrackTests
 {

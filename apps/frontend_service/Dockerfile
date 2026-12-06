@@ -12,10 +12,12 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0-noble AS build
 
 WORKDIR /src
 
-COPY ["Frontend.csproj", "./"]
-RUN dotnet restore "./Frontend.csproj"
+COPY ["apps/frontend_service/src/Frontend/Frontend.csproj", "apps/frontend_service/src/Frontend/"]
+RUN dotnet restore "./apps/frontend_service/src/Frontend/Frontend.csproj"
 
 COPY . .
+
+WORKDIR "/src/apps/frontend_service/src/Frontend"
 RUN dotnet build "Frontend.csproj" -c Release -o /app/build
 
 FROM build AS publish
